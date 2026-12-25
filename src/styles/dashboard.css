@@ -1,0 +1,485 @@
+/* --------------------------------------------------------------------------
+   03 — Dashboard
+   -------------------------------------------------------------------------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  padding: 20px 18px;
+  border-radius: 18px;
+}
+
+.stat-num {
+  margin: 8px 0 6px;
+  font-size: clamp(28px, 2.7vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.stat-x {
+  margin-left: 6px;
+  font-size: 0.55em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--mute);
+}
+
+.stat-note {
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.compare {
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.compare-share {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+}
+.compare-share .lime {
+  font-weight: 700;
+}
+
+.compare-row {
+  margin-bottom: 14px;
+}
+
+.compare-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 7px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.compare-row-top small {
+  margin-left: 4px;
+  color: var(--dim);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.compare-row-top .mono {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bar {
+  height: 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--ink-4);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bar-kept {
+  background: linear-gradient(90deg, #9bdc18, #dcff6a);
+  box-shadow: 0 0 18px rgba(200, 255, 46, 0.35);
+}
+
+.bar-burned {
+  background: repeating-linear-gradient(-45deg, #ff5c45 0 8px, #d9482f 8px 16px);
+}
+
+.compare-verdict {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+  font-weight: 500;
+  color: #c8d2c9;
+}
+
+.chart-card {
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.chart-title {
+  margin: 5px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.2vw, 30px);
+  letter-spacing: 0.02em;
+}
+
+.legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--mute);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.legend .dot.lime {
+  background: var(--lime);
+  box-shadow: 0 0 8px rgba(200, 255, 46, 0.6);
+}
+.legend .dot.coral {
+  background: var(--coral);
+}
+.legend b {
+  font-weight: 700;
+}
+
+.chart-wrap {
+  width: 100%;
+  min-height: 120px;
+}
+.chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-tick {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  fill: #7f8d86;
+}
+.chart-end {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+.chart-end-kept {
+  fill: var(--lime);
+}
+.chart-end-burned {
+  fill: var(--coral);
+}
+
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-draw 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+@keyframes chart-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.chart-area {
+  animation: chart-fade 0.9s ease both;
+}
+.chart-fade {
+  animation: chart-fade 0.9s ease 0.25s both;
+}
+@keyframes chart-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.chart-foot {
+  margin: 12px 0 0;
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  color: var(--dim);
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  padding: 26px;
+  margin-bottom: 16px;
+}
+
+.empty-art {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 120px;
+  border: 1px dashed var(--line-2);
+  border-radius: 16px;
+  background: rgba(200, 255, 46, 0.03);
+}
+.empty-art .mono:first-child {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--lime);
+}
+.empty-art small {
+  margin-top: 8px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--paper);
+}
+.empty-state p {
+  max-width: 62ch;
+  margin: 0 0 16px;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.record-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 22px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.025em;
+}
+
+.panel-note {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.field input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: #080c0e;
+  color: var(--paper);
+  color-scheme: dark;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: border-color 0.2s;
+}
+.field input::placeholder {
+  color: #58645e;
+}
+.field input:hover {
+  border-color: rgba(226, 255, 180, 0.32);
+}
+.field input:focus {
+  border-color: var(--lime);
+  outline: none;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.field-row > * {
+  min-width: 0;
+}
+
+.form-error {
+  color: #ff9d8f;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.ledger-list {
+  padding: 22px;
+}
+
+.ledger-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ledger-count {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.receipts {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 430px;
+  overflow-y: auto;
+}
+
+.receipt-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.receipt-item:last-child {
+  border-bottom: none;
+}
+
+.receipt-ico {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+}
+.receipt-ico.keep {
+  background: rgba(200, 255, 46, 0.14);
+  border: 1px solid rgba(200, 255, 46, 0.4);
+  color: var(--lime);
+}
+.receipt-ico.burn {
+  background: rgba(255, 92, 69, 0.14);
+  border: 1px solid rgba(255, 92, 69, 0.4);
+  color: var(--coral);
+}
+
+.receipt-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.receipt-main strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--paper);
+}
+.receipt-main small {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+.receipt-amt {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.receipt-amt.keep {
+  color: var(--lime);
+}
+.receipt-amt.burn {
+  color: var(--coral);
+}
+
+.row-del {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--dim);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+.row-del:hover {
+  border-color: rgba(255, 92, 69, 0.5);
+  background: var(--coral-soft);
+  color: #ff9d8f;
+}
