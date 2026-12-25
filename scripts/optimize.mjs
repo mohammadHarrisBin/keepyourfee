@@ -18,6 +18,7 @@ await out('shots/desktop-kept.png', 'docs/screenshots/desktop-challenge.webp', 1
 await out('shots/desktop-jar.png', 'docs/screenshots/desktop-jar.webp', 1200, 68);
 await out('shots/el-dashboard.png', 'docs/screenshots/desktop-dashboard.webp', 1000, 66);
 await out('shots/el-share.png', 'docs/screenshots/desktop-share.webp', 1000, 68);
-for (const n of ['mobile-hero', 'mobile-challenge', 'mobile-jar', 'mobile-dashboard', 'mobile-chart', 'mobile-share']) {
+await out('shots/desktop-terminal.png', 'docs/screenshots/desktop-terminal.webp', 1200, 68);
+for (const n of ['mobile-hero', 'mobile-challenge', 'mobile-jar', 'mobile-terminal', 'mobile-dashboard', 'mobile-chart', 'mobile-share']) {
   await out(`shots/${n}.png`, `docs/screenshots/${n}.webp`, 390, 72);
 }
