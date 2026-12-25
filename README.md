@@ -87,14 +87,16 @@ Project layout:
 
 ```
 src/
-  App.tsx                  sections, state and interactions
-  styles.css               dark terminal theme, lime accent, responsive layout
+  App.tsx                  state, actions, header, footer, toasts
+  main.tsx                 entry point and stylesheet imports
+  sections/                hero, challenge picker, jar, dashboard, share, truth
+  components/              logo, ticker, animated numbers, jar, chart, share panel
+  styles/                  base, hero, challenge-jar, dashboard, share-truth
   lib/
     keep.ts                tiers, summaries, chart series, milestones, share links, wallet, storage
     keep.test.ts           vitest suite for the savings logic
     shareCard.ts           canvas drawing for the share card
     useReveal.ts           scroll-reveal hook
-  components/              logo, ticker, animated numbers, jar, chart, share panel
 scripts/
   screenshots.mjs          Playwright capture of desktop, phone and banner
   banner.html              1280×640 banner template
