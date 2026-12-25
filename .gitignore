@@ -1,0 +1,9 @@
+node_modules
+dist
+tools
+shots
+*.log
+*.local
+vite.preview.config.ts
+.DS_Store
+npm-debug.log*

@@ -1,0 +1,63 @@
+name: Screenshots
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build and serve the production bundle
+        run: |
+          npm run build
+          (npm run preview > preview.log 2>&1 &)
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS -o /dev/null -w "preview status: %{http_code}\n" http://127.0.0.1:4173/
+      - name: Capture desktop, phone and banner
+        run: node scripts/screenshots.mjs
+      - name: Convert for the README
+        run: |
+          mkdir -p docs/screenshots
+          ffmpeg -y -loglevel error -i shots/banner.png -c:v libwebp -quality 72 -compression_level 6 docs/banner.webp
+          ffmpeg -y -loglevel error -i shots/desktop-hero.png -vf "scale=1200:-2" -c:v libwebp -quality 68 -compression_level 6 docs/screenshots/desktop-hero.webp
+          ffmpeg -y -loglevel error -i shots/desktop-kept.png -vf "scale=1200:-2" -c:v libwebp -quality 68 -compression_level 6 docs/screenshots/desktop-challenge.webp
+          ffmpeg -y -loglevel error -i shots/desktop-jar.png -vf "scale=1200:-2" -c:v libwebp -quality 68 -compression_level 6 docs/screenshots/desktop-jar.webp
+          ffmpeg -y -loglevel error -i shots/el-dashboard.png -vf "scale=1000:-2" -c:v libwebp -quality 66 -compression_level 6 docs/screenshots/desktop-dashboard.webp
+          ffmpeg -y -loglevel error -i shots/el-share.png -vf "scale=1000:-2" -c:v libwebp -quality 68 -compression_level 6 docs/screenshots/desktop-share.webp
+          for n in mobile-hero mobile-challenge mobile-jar mobile-dashboard mobile-chart mobile-share; do
+            ffmpeg -y -loglevel error -i "shots/$n.png" -vf "scale=390:-2" -c:v libwebp -quality 72 -compression_level 6 "docs/screenshots/$n.webp"
+          done
+          ls -la docs docs/screenshots
+      - name: Commit refreshed images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "No image changes"
+          else
+            git commit -m "docs: refresh screenshots and banner [skip ci]"
+            git push
+          fi
