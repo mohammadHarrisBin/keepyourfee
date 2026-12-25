@@ -40,14 +40,6 @@ async function instantScroll(page, sel, offset, wait = 750) {
   await page.waitForTimeout(wait);
 }
 
-async function waitFonts(page) {
-  try {
-    await page.evaluate(() => document.fonts.ready.then(() => true));
-  } catch {
-    /* fonts are self-hosted; carry on */
-  }
-}
-
 async function shot(page, name) {
   await page.waitForTimeout(320);
   await page.screenshot({ path: `${OUT}/${name}.png` });
@@ -65,7 +57,7 @@ const page = await desktop.newPage();
 page.on('pageerror', (e) => console.error('pageerror:', e.message));
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-await waitFonts(page);
+await page.evaluate(() => document.fonts.ready);
 await page.evaluate(() => {
   document.documentElement.style.scrollBehavior = 'auto';
 });
@@ -117,6 +109,22 @@ await page.locator('#share .share-grid').screenshot({ path: `${OUT}/el-share.png
 await instantScroll(page, '#truth .sec-head', 92, 800);
 await shot(page, 'desktop-truth');
 
+// Paper trading terminal: fake demo login, start the challenge shown in checkout, place one simulated order.
+await instantScroll(page, '#terminal .sec-head', 92, 600);
+await page.locator('.term-auth input[type=email]').fill('demo@keepyourfee.test');
+await page.locator('.term-auth input[type=password]').fill('demo');
+await page.locator('.term-auth .btn-lime').click();
+await page.waitForSelector('.term-start');
+await page.waitForTimeout(400);
+await page.locator('.term-start .btn-lime').click();
+await page.waitForSelector('.term-stats');
+await page.waitForTimeout(1200);
+await page.locator('.term-trade input[type=number]').fill('0.5');
+await page.locator('.term-trade .btn-lime').click();
+await page.waitForTimeout(2400);
+await instantScroll(page, '.term-stats', 92, 600);
+await shot(page, 'desktop-terminal');
+
 // Shared-link view of the real share URL format.
 const totals = await page.evaluate(() => {
   const s = JSON.parse(localStorage.getItem('keepyourfee:v1') || '{}');
@@ -162,7 +170,7 @@ const mp = await mobile.newPage();
 mp.on('pageerror', (e) => console.error('mobile pageerror:', e.message));
 
 await mp.goto(BASE, { waitUntil: 'networkidle' });
-await waitFonts(mp);
+await mp.evaluate(() => document.fonts.ready);
 await mp.evaluate(() => {
   document.documentElement.style.scrollBehavior = 'auto';
 });
@@ -188,6 +196,20 @@ await instantScroll(mp, '#share .sec-head', 78, 800);
 await shot(mp, 'mobile-share');
 await instantScroll(mp, '#truth .sec-head', 78, 800);
 await shot(mp, 'mobile-truth');
+await instantScroll(mp, '#terminal .sec-head', 78, 800);
+await mp.locator('.term-auth input[type=email]').fill('demo@keepyourfee.test');
+await mp.locator('.term-auth input[type=password]').fill('demo');
+await mp.locator('.term-auth .btn-lime').click();
+await mp.waitForSelector('.term-start');
+await mp.waitForTimeout(400);
+await mp.locator('.term-start .btn-lime').click();
+await mp.waitForSelector('.term-stats');
+await mp.waitForTimeout(1200);
+await mp.locator('.term-trade input[type=number]').fill('0.5');
+await mp.locator('.term-trade .btn-lime').click();
+await mp.waitForTimeout(2400);
+await instantScroll(mp, '.term-stats', 76, 600);
+await shot(mp, 'mobile-terminal');
 const overflow = await mp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 console.log('mobile horizontal overflow px:', overflow);
 await mobile.close();
@@ -208,7 +230,7 @@ for (const [key, value] of Object.entries(replacements)) html = html.split(key).
 const bannerCtx = await browser.newContext({ viewport: { width: 1280, height: 640 }, deviceScaleFactor: 1 });
 const bannerPage = await bannerCtx.newPage();
 await bannerPage.setContent(html, { waitUntil: 'load' });
-await waitFonts(bannerPage);
+await bannerPage.evaluate(() => document.fonts.ready);
 await bannerPage.waitForTimeout(500);
 await bannerPage.screenshot({ path: `${OUT}/banner.png` });
 console.log('shot banner (1280x640)');
