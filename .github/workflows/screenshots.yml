@@ -41,16 +41,8 @@ jobs:
         run: node scripts/screenshots.mjs
       - name: Convert for the README
         run: |
-          mkdir -p docs/screenshots
-          ffmpeg -y -loglevel error -i shots/banner.png -c:v libwebp -quality 72 -compression_level 6 docs/banner.webp
-          ffmpeg -y -loglevel error -i shots/desktop-hero.png -vf "scale=1200:-2" -c:v libwebp -quality 68 -compression_level 6 docs/screenshots/desktop-hero.webp
-          ffmpeg -y -loglevel error -i shots/desktop-kept.png -vf "scale=1200:-2" -c:v libwebp -quality 68 -compression_level 6 docs/screenshots/desktop-challenge.webp
-          ffmpeg -y -loglevel error -i shots/desktop-jar.png -vf "scale=1200:-2" -c:v libwebp -quality 68 -compression_level 6 docs/screenshots/desktop-jar.webp
-          ffmpeg -y -loglevel error -i shots/el-dashboard.png -vf "scale=1000:-2" -c:v libwebp -quality 66 -compression_level 6 docs/screenshots/desktop-dashboard.webp
-          ffmpeg -y -loglevel error -i shots/el-share.png -vf "scale=1000:-2" -c:v libwebp -quality 68 -compression_level 6 docs/screenshots/desktop-share.webp
-          for n in mobile-hero mobile-challenge mobile-jar mobile-dashboard mobile-chart mobile-share; do
-            ffmpeg -y -loglevel error -i "shots/$n.png" -vf "scale=390:-2" -c:v libwebp -quality 72 -compression_level 6 "docs/screenshots/$n.webp"
-          done
+          npm install --no-save --no-audit --no-fund sharp
+          node scripts/optimize.mjs
           ls -la docs docs/screenshots
       - name: Commit refreshed images
         run: |
