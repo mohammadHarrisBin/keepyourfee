@@ -6,6 +6,7 @@ import { Hero, ChallengeSection } from './sections/Hero';
 import { JarSection } from './sections/Jar';
 import { DashboardSection } from './sections/Dashboard';
 import { ShareSection, TruthSection } from './sections/Share';
+import { TerminalSection } from './sections/Terminal';
 import {
   REPO_URL,
   TIERS,
@@ -90,6 +91,12 @@ export default function App() {
     window.setTimeout(() => {
       setToasts((list) => list.filter((t) => t.id !== id));
     }, 3600);
+  }, []);
+
+  /* A failed simulated challenge pays its fee into the jar, once per run. */
+  const bankFailedFee = useCallback((amount: number, label: string) => {
+    const entry: Entry = { id: uid(), kind: 'keep', amount, label, ts: Date.now(), source: 'keep' };
+    setState((s) => ({ ...s, entries: addEntry(s.entries, entry) }));
   }, []);
 
   const tier = getTier(state.tierId);
@@ -256,6 +263,7 @@ export default function App() {
           onKeep={keepFee}
           onBurn={payAnyway}
         />
+        <TerminalSection tier={tier} onFailed={bankFailedFee} pushToast={pushToast} />
         <JarSection
           wallet={state.wallet}
           saved={summary.saved}
@@ -305,6 +313,7 @@ function Header({ saved, pulse }: { saved: number; pulse: number }) {
         </a>
         <nav className="nav" aria-label="Sections">
           <a href="#challenge">Challenge</a>
+          <a href="#terminal">Terminal</a>
           <a href="#jar">Your jar</a>
           <a href="#dashboard">Dashboard</a>
           <a href="#share">Share</a>
