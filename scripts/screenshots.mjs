@@ -40,6 +40,14 @@ async function instantScroll(page, sel, offset, wait = 750) {
   await page.waitForTimeout(wait);
 }
 
+async function waitFonts(page) {
+  try {
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+  } catch {
+    /* fonts are self-hosted; carry on */
+  }
+}
+
 async function shot(page, name) {
   await page.waitForTimeout(320);
   await page.screenshot({ path: `${OUT}/${name}.png` });
@@ -57,7 +65,7 @@ const page = await desktop.newPage();
 page.on('pageerror', (e) => console.error('pageerror:', e.message));
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-await page.evaluate(() => document.fonts.ready);
+await waitFonts(page);
 await page.evaluate(() => {
   document.documentElement.style.scrollBehavior = 'auto';
 });
@@ -154,7 +162,7 @@ const mp = await mobile.newPage();
 mp.on('pageerror', (e) => console.error('mobile pageerror:', e.message));
 
 await mp.goto(BASE, { waitUntil: 'networkidle' });
-await mp.evaluate(() => document.fonts.ready);
+await waitFonts(mp);
 await mp.evaluate(() => {
   document.documentElement.style.scrollBehavior = 'auto';
 });
@@ -200,7 +208,7 @@ for (const [key, value] of Object.entries(replacements)) html = html.split(key).
 const bannerCtx = await browser.newContext({ viewport: { width: 1280, height: 640 }, deviceScaleFactor: 1 });
 const bannerPage = await bannerCtx.newPage();
 await bannerPage.setContent(html, { waitUntil: 'load' });
-await bannerPage.evaluate(() => document.fonts.ready);
+await waitFonts(bannerPage);
 await bannerPage.waitForTimeout(500);
 await bannerPage.screenshot({ path: `${OUT}/banner.png` });
 console.log('shot banner (1280x640)');
