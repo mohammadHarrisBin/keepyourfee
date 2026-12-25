@@ -6,7 +6,11 @@ import '@fontsource/barlow/500.css';
 import '@fontsource/barlow/600.css';
 import '@fontsource/barlow/700.css';
 import '@fontsource-variable/jetbrains-mono';
-import './styles.css';
+import './styles/base.css';
+import './styles/hero.css';
+import './styles/challenge-jar.css';
+import './styles/dashboard.css';
+import './styles/share-truth.css';
 import App from './App';
 
 createRoot(document.getElementById('root') as HTMLElement).render(
